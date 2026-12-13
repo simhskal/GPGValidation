@@ -1,0 +1,26 @@
+version: 2
+updates:
+- package-ecosystem: github-actions
+  directory: /
+  groups:
+    security-updates:
+      applies-to: security-updates
+      patterns:
+      - '*'
+  patterns:
+  - '*'
+  multi-ecosystem-group: routine-dependencies
+- package-ecosystem: pip
+  directory: /
+  groups:
+    security-updates:
+      applies-to: security-updates
+      patterns:
+      - '*'
+  patterns:
+  - '*'
+  multi-ecosystem-group: routine-dependencies
+multi-ecosystem-groups:
+  routine-dependencies:
+    schedule:
+      interval: weekly
